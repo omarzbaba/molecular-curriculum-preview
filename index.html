@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Quiet · Molecular Pathology Curriculum Platform</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Direction 1 — Quiet: near-monochrome, one accent, large calm type, hairlines, generous space. */
+:root{
+  --stat-size:40px;--font-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --radius:22px;--radius-sm:14px;--pad:28px;--gap:20px;--bar-h:4px;
+  --h2:600 21px/1.25 var(--font-display);--h2-big:600 34px/1.1 var(--font-display);--stat:600 40px/1.05 var(--font-display);
+  --eyebrow-track:.06em;
+}
+:root[data-theme=light]{
+  --bg:#fbfbfd;--surface:#ffffff;--surface-2:#f5f5f7;--text:#1d1d1f;--muted:#6a6a70;
+  --line:#e8e8ed;--line-strong:#c7c7cc;--track:#ececf0;--grid:#ececf0;--focus:#0066cc;
+  --accent:#0066cc;--accent-ink:#ffffff;--good:#0f7a4f;--warn:#b0460e;
+  --svc-solid:#0f766e;--svc-heme:#c2410c;--svc-const:#7c3aed;--svc-core:#6a6a70;
+  --sim-one:#0066cc;--sim-1:#5b8fd9;--sim-2:#3f78cc;--sim-3:#2562b8;--sim-4:#174c99;--sim-5:#0d3a78;
+  --heat:#0066cc;--heat-ink:#ffffff;--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.05);
+}
+:root[data-theme=dark]{
+  --bg:#000000;--surface:#1c1c1e;--surface-2:#2c2c2e;--text:#f5f5f7;--muted:#a1a1a6;
+  --line:#2c2c2e;--line-strong:#48484a;--track:#2c2c2e;--grid:#2c2c2e;--focus:#2997ff;
+  --accent:#2997ff;--accent-ink:#000000;--good:#32d583;--warn:#ff9f5a;
+  --svc-solid:#2dd4bf;--svc-heme:#fb923c;--svc-const:#a78bfa;--svc-core:#98989d;
+  --sim-one:#2997ff;--sim-1:#4a86d6;--sim-2:#5f9aee;--sim-3:#78adf6;--sim-4:#93bffa;--sim-5:#b8d6fd;
+  --heat:#2997ff;--heat-ink:#000000;--shadow:none;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 64px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:50}
+.skip:focus{left:12px}
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:12px 24px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.brand{font:600 15px var(--font-display);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-weight:500}
+.top nav{display:flex;gap:4px}
+.top nav a{padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--muted);font-weight:500}
+.top nav a:hover{color:var(--text)}
+.top nav a[aria-current=page]{background:var(--surface-2);color:var(--text)}
+.tools{display:flex;gap:8px;justify-self:end}
+.icon{min-width:44px;min-height:44px;border:1px solid var(--line);background:transparent;border-radius:999px;cursor:pointer;color:var(--muted);font-size:13px}
+.icon:hover{color:var(--text);background:var(--surface-2)}
+main{padding-top:56px}
+.page-head h1{font:600 clamp(36px,6vw,60px)/1.04 var(--font-display);letter-spacing:-.03em;margin:14px 0 0}
+.page-head .lede{font-size:19px;line-height:1.5;max-width:44ch}
+.eyebrow{text-transform:none;letter-spacing:0;font:500 14px var(--font-body)}
+.card{border-color:transparent;box-shadow:var(--shadow)}
+:root[data-theme=dark] .card{border-color:var(--line)}
+.resume{background:var(--surface)}
+.resume .btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sim-fig svg{background:var(--surface-2)}
+.card.sim-card,.card.quiz{box-shadow:none;border-color:var(--line)}
+.mobile-nav{display:none;gap:4px;padding:8px 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+@media (max-width:640px){.top{grid-template-columns:auto 1fr}.top nav{display:none}.top .tools{grid-column:2}.mobile-nav{display:flex}}
+.mobile-nav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14px;color:var(--muted);white-space:nowrap}
+.mobile-nav a[aria-current=page]{background:var(--surface-2);color:var(--text)}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home">Molecular Pathology<span> Curriculum</span></a>
+  <nav aria-label="Main"><a data-nav="home" href="#home">Home</a><a data-nav="lesson" href="#lesson">Lesson</a><a data-nav="curriculum" href="#curriculum">Curriculum</a><a data-nav="console" href="#console">Console</a></nav>
+  <div class="tools"><button class="icon" type="button" data-palette aria-label="Open command palette">⌘K</button><button class="icon" type="button" data-theme-toggle aria-label="Switch theme" aria-pressed="false">◐</button></div>
+</header>
+<nav class="mobile-nav" aria-label="Main (phone)"><a data-nav="home" href="#home">Home</a><a data-nav="lesson" href="#lesson">Lesson</a><a data-nav="curriculum" href="#curriculum">Curriculum</a><a data-nav="console" href="#console">Console</a></nav>
+<div class="wrap">
+  <main id="app"></main>
+  <footer class="proto-foot"><span>Prototype · direction 1 of 3 · demo data only</span><span>Created by Omar Z. Baba, MD · working title</span><span>Press <span class="kbd">⌘K</span> to search</span></footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="curriculum-data.js"></script>
+<script src="shared.js"></script>
+<script>Proto.boot({id:'quiet',name:'Quiet'});</script>
+</body>
+</html>
