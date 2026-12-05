@@ -80,7 +80,7 @@
       '<div class="home-grid">' +
       '<article class="card resume" data-svc="core"><p class="eyebrow">Continue</p><h2>Real-time PCR</h2>' +
       '<p class="meta">Methods · M4 · about 18 minutes left</p>' + bar(62, 'core', 'Real-time PCR progress') +
-      '<p class="meta small">62% complete</p><a class="btn primary" href="#lesson">Resume lesson</a></article>' +
+      '<p class="meta small">62% complete</p><a class="btn primary" href="m4.html">Resume lesson</a></article>' +
       '<article class="card stats" aria-label="Your totals"><dl>' +
       '<div><dt>Hours logged</dt><dd>41<small> of 190 h</small></dd></div>' +
       '<div><dt>Modules finished</dt><dd>18<small> of 76</small></dd></div>' +
@@ -159,19 +159,21 @@
     var s = sxy / sxx; return { slope: s, icpt: my - s * mx, r2: syy ? (sxy * sxy) / (sxx * syy) : 1 };
   }
 
-  function mountSim(root) {
-    var st = { logn: 2.0, eff: 95, thr: 10, mode: 'single', noise: false };
+  function mountSim(root, opts) {
+    opts = opts || {};
+    var uid = (mountSim.n = (mountSim.n || 0) + 1);
+    var st = { logn: 2.0, eff: 95, thr: 10, mode: opts.mode || 'single', noise: false };
     root.innerHTML =
       '<div class="sim-controls">' +
       '<label class="ctl"><span>Starting copies <output id="o-n">100</output></span><input id="c-n" type="range" min="0" max="4" step="0.05" value="2"></label>' +
       '<label class="ctl"><span>Efficiency <output id="o-e">95%</output></span><input id="c-e" type="range" min="70" max="100" step="1" value="95"></label>' +
       '<label class="ctl"><span>Threshold <output id="o-t">10%</output></span><input id="c-t" type="range" min="2" max="40" step="1" value="10"></label>' +
-      '<div class="seg" role="group" aria-label="What to show"><button type="button" data-mode="single" aria-pressed="true">One reaction</button><button type="button" data-mode="series" aria-pressed="false">Ten-fold series</button></div>' +
-      '<label class="check" id="noise-wrap" hidden><input id="c-noise" type="checkbox"> Add replicate noise</label></div>' +
-      '<figure class="sim-fig"><svg id="amp" viewBox="0 0 640 300" role="img" aria-labelledby="amp-t"><title id="amp-t">Amplification curves</title></svg>' +
+      (opts.lock ? '' : '<div class="seg" role="group" aria-label="What to show"><button type="button" data-mode="single" aria-pressed="' + (st.mode === 'single') + '">One reaction</button><button type="button" data-mode="series" aria-pressed="' + (st.mode === 'series') + '">Ten-fold series</button></div>') +
+      '<label class="check" id="noise-wrap" hidden><input id="c-noise" type="checkbox"> Add a small offset to each dilution</label></div>' +
+      '<figure class="sim-fig"><svg id="amp" viewBox="0 0 640 300" role="img" aria-labelledby="amp-t' + uid + '"><title id="amp-t' + uid + '">Amplification curves</title></svg>' +
       '<figcaption>Fluorescence against cycle number. The dashed line is the threshold.</figcaption></figure>' +
       '<div class="sim-read" aria-live="polite" id="read"></div>' +
-      '<figure class="sim-fig std" id="std-wrap" hidden><svg id="std" viewBox="0 0 640 260" role="img" aria-labelledby="std-t"><title id="std-t">Standard curve</title></svg>' +
+      '<figure class="sim-fig std" id="std-wrap" hidden><svg id="std" viewBox="0 0 640 260" role="img" aria-labelledby="std-t' + uid + '"><title id="std-t' + uid + '">Standard curve</title></svg>' +
       '<figcaption>Standard curve: Ct against log10 starting copies, with the fitted line.</figcaption></figure>';
     var $ = function (s) { return root.querySelector(s); };
     var amp = $('#amp'), std = $('#std'), read = $('#read');
@@ -227,14 +229,14 @@
           pts.push({ x: x, ct: c });
           g += '<path class="curve s' + (i + 1) + '" d="' + path(n, E, st.noise ? NOISE[i] : 0) + '"/>';
         }
-        var ft = drawStd(pts, E), eff = Math.pow(10, -1 / ft.slope) - 1, ok = eff >= 0.9 && eff <= 1.1;
+        var ft = drawStd(pts, E), eff = Math.pow(10, -1 / ft.slope) - 1, ok = Math.round(eff * 100) >= 90 && Math.round(eff * 100) <= 110;
         g += pts.map(function (p, i) { return '<text class="ser-t" x="' + (X(p.ct) - 5) + '" y="' + (Y(t) - 10) + '" text-anchor="end">10<tspan dy="-4" font-size="9">' + (Math.round((st.logn + i) * 10) / 10) + '</tspan></text>'; }).join('');
         html = '<div class="big"><span>Slope</span><b>' + ft.slope.toFixed(2) + '</b></div><p>Fitted efficiency <strong>' + (eff * 100).toFixed(0) + '%</strong>, R² ' + ft.r2.toFixed(3) + '. ' +
           (ok ? '<span class="chip is-pace"><span aria-hidden="true">✓</span> Within the usual 90–110% window</span>' : '<span class="chip is-behind"><span aria-hidden="true">▲</span> Outside the usual 90–110% window</span>') +
           ' A slope near −3.32 means 100%.</p>';
         stdWrap.hidden = false; $('#noise-wrap').hidden = false;
       }
-      amp.innerHTML = '<title id="amp-t">Amplification curves</title>' + g;
+      amp.innerHTML = '<title id="amp-t' + uid + '">Amplification curves</title>' + g;
       read.innerHTML = html;
     }
 
@@ -325,7 +327,7 @@
         '<h3>What it covers</h3><p class="small">' + esc(m[1]) + '</p>' +
         '<h3>Hands-on</h3><p class="small">' + esc(m[2]) + '</p>' +
         '<p class="meta small">Board anchor: ' + esc(m[3]) + '</p>' +
-        (built ? '<a class="btn primary" href="#lesson">Open the lesson</a>' : '<p class="meta small">Lesson not built yet. Pilot modules are M4, D3 and H2.</p>');
+        (built ? '<a class="btn primary" href="m4.html">Open the lesson</a>' : '<p class="meta small">Lesson not built yet. Pilot modules are M4, D3 and H2.</p>');
     }
     root.addEventListener('click', function (e) {
       var t = e.target.closest('[data-mod]'); if (t) { cm.sel = t.getAttribute('data-mod'); paint(); var b = root.querySelector('[data-mod="' + cm.sel + '"]'); if (b) b.focus({ preventScroll: true }); if (window.innerWidth < 960) detail.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
@@ -373,9 +375,10 @@
     }
     function run(x) {
       if (!x) return; dlg.close();
-      if (SCREENS.indexOf(x.a) >= 0) location.hash = x.a;
+      if (x.a === 'lesson') location.href = 'm4.html';
+      else if (SCREENS.indexOf(x.a) >= 0) location.hash = x.a;
       else if (x.a === 'theme') setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      else if (x.a === 'M4') location.hash = 'lesson';
+      else if (x.a === 'M4' || x.a === 'lesson') location.href = 'm4.html';
       else if (global.CM_SELECT) { global.CM_SELECT(x.a); location.hash = 'curriculum'; }
       else toast('Only Real-time PCR is built in this prototype.');
     }
@@ -406,5 +409,5 @@
     show(location.hash.slice(1));
   }
 
-  global.Proto = { boot: boot };
+  global.Proto = { boot: boot, mountSim: mountSim, esc: esc };
 })(window);
