@@ -320,14 +320,14 @@
     }
     function paintDetail() {
       var idx = C.tracks.indexOf(cm.track), m = C.mods.filter(function (x) { return x[0] === cm.sel; })[0]; if (!m) return;
-      var d = cmDepth(m, idx), isIn = d !== '-', built = m[0] === 'M4';
+      var d = cmDepth(m, idx), isIn = d !== '-', built = ['M4','H2','D3'].indexOf(m[0]) > -1;
       detail.innerHTML = '<p class="eyebrow">' + m[0] + ' · ' + (GROUPS.filter(function (g) { return g.k === m[0].charAt(0); })[0] || {}).name + '</p>' +
         '<h2>' + esc(titleOf(m[0])) + '</h2>' +
         '<p class="meta">' + (isIn ? '<span class="chip">' + DEPTH_NAMES[d] + '</span> about ' + C.minutes[d] + ' minutes for the ' + TRACK_NAMES[cm.track] : 'Not part of the ' + TRACK_NAMES[cm.track] + ' track') + '</p>' +
         '<h3>What it covers</h3><p class="small">' + esc(m[1]) + '</p>' +
         '<h3>Hands-on</h3><p class="small">' + esc(m[2]) + '</p>' +
         '<p class="meta small">Board anchor: ' + esc(m[3]) + '</p>' +
-        (built ? '<a class="btn primary" href="m4.html">Open the lesson</a>' : '<p class="meta small">Lesson not built yet. Pilot modules are M4, D3 and H2.</p>');
+        (built ? '<a class="btn primary" href="' + m[0].toLowerCase() + '.html">Open the lesson</a>' : '<p class="meta small">Lesson not built yet. Pilot modules are M4, D3 and H2.</p>');
     }
     root.addEventListener('click', function (e) {
       var t = e.target.closest('[data-mod]'); if (t) { cm.sel = t.getAttribute('data-mod'); paint(); var b = root.querySelector('[data-mod="' + cm.sel + '"]'); if (b) b.focus({ preventScroll: true }); if (window.innerWidth < 960) detail.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }

@@ -3,8 +3,8 @@
    Pattern follows the Louis primer (steps, tutor, labs, checkpoints) rebuilt for the curriculum platform. */
 (function () {
   'use strict';
-  var C = window.M4, P = window.Proto, esc = P.esc;
-  var KEY = 'mpp.m4.v1.' + C.meta.learnerKey; // own key per lesson and learner
+  var C = window.LESSON || window.M4, P = window.Proto, esc = P.esc;
+  var KEY = 'mpp.' + (C.meta.id || 'm4').toLowerCase() + '.v1.' + C.meta.learnerKey; // own key per lesson and learner
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -37,7 +37,7 @@
   function shell() {
     root.innerHTML =
       '<div class="lesson-wrap">' +
-      '<nav class="crumbs" aria-label="Breadcrumb"><a href="quiet.html#home">Home</a><a href="quiet.html#curriculum">Curriculum</a><span>' + esc(C.meta.group) + '</span><span aria-current="page">M4</span></nav>' +
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#home">Home</a><a href="index.html#curriculum">Curriculum</a><span>' + esc(C.meta.group) + '</span><span aria-current="page">' + esc(C.meta.id || 'M4') + '</span></nav>' +
       '<header class="lesson-top"><p class="eyebrow">' + esc(C.meta.kicker) + '</p><h1>' + esc(C.meta.title) + '</h1><p class="lede">' + esc(C.meta.lede) + '</p></header>' +
       '<div class="rail"><nav class="chips" aria-label="Steps in this lesson">' +
       steps.map(function (s, i) { return '<button type="button" class="chip-step" data-i="' + i + '"><i>' + (i + 1) + '</i>' + esc(s.label) + '</button>'; }).join('') +
@@ -210,13 +210,14 @@
     else if (st.widget === 'sim1') simWidget(host, 'single', 'sim1');
     else if (st.widget === 'sim2') simWidget(host, 'series', 'sim2');
     else if (st.widget === 'quiz') quizWidget(host);
+    else if (window.LESSON_WIDGETS && window.LESSON_WIDGETS[st.widget]) window.LESSON_WIDGETS[st.widget](host, st, P);
     else if (st.widget === 'sources') sourcesWidget(host);
     wireTutor(st);
     refreshRail();
     foot.back.textContent = '← Back'; foot.back.disabled = i === 0;
     foot.next.textContent = i < steps.length - 1 ? 'Next: ' + steps[i + 1].label + ' →' : 'Back to the curriculum';
     foot.count.textContent = (i + 1) + ' of ' + steps.length + ' · ' + st.label;
-    if (i === steps.length - 1) { foot.next.onclick = function () { location.href = 'quiet.html#curriculum'; }; } else { foot.next.onclick = function () { go(cur + 1, true); }; }
+    if (i === steps.length - 1) { foot.next.onclick = function () { location.href = 'index.html#curriculum'; }; } else { foot.next.onclick = function () { go(cur + 1, true); }; }
     try { history.replaceState(null, '', '#' + st.key); } catch (e) { /* file origins may refuse */ }
     if (user) { var top = $('.lesson-top').getBoundingClientRect().bottom + window.scrollY - 70; window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); $('#step-h').focus({ preventScroll: true }); }
   }

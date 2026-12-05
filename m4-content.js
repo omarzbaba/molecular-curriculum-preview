@@ -110,7 +110,7 @@ window.M4 = {
       tutor: {
         say: 'Everything so far was the principle. Here is how it shows up on a clinical report, {name}. Pay attention to the control gene and the conversion factor: they allow approximate comparison between laboratories. Some bias remains, which is why validation and ongoing calibration matter. [[BRANFORD08]] [[ELNLAB23]]',
         do: ['Read the controls list and find which one tests for reagent or environmental contamination.', 'Read the BCR::ABL1 paragraph and write down what the International Scale lets a laboratory do.'],
-        ask: { q: 'A report gives BCR::ABL1 at 0.05% on the International Scale, with adequate control-gene numbers. What is the deepest standard response level reached?', a: 'Major molecular response (≤0.1% IS, MR3). It is not MR4, which needs ≤0.01% IS and enough control-gene transcripts (at least 10,000 ABL1). The response level is only as good as the control-gene count behind it. [[ELN25]]' },
+        ask: { q: 'A report gives BCR::ABL1 at 0.05% on the International Scale, with adequate control-gene numbers. What is the deepest standard response level reached?', a: 'Major molecular response (≤0.1% IS, MR3). It is not MR4, which needs ≤0.01% IS and enough control-gene transcripts (at least 10,000 ABL1). The response level is only as good as the control-gene count behind it. [[ELN25]] [[ELNLAB23]]' },
         next: 'The last step lists every source behind the lesson.'
       }
     },
