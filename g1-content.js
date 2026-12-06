@@ -16,7 +16,7 @@ window.LESSON = {
       'Work out the residual chance after a negative result, and say when reanalysis, rather than a new test, is the right next step.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'ACMG exome and genome sequencing guideline for pediatric congenital anomaly, developmental delay and intellectual disability: published 2021 (abstract read; full text not read). A later version was not looked for beyond a PubMed search on 6 December 2026',

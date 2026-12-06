@@ -95,12 +95,12 @@
         html += '<li><strong>Month ' + t + '</strong> ' + fmt(p) + '% IS <span class="tag ' + j.cls + '">' + esc(j.text) + '</span></li>';
       });
       for (var i = 1; i < vals.length; i++) {
-        if (vals[i] > vals[i - 1] + 0.001) { html += '<li><strong>Rising</strong> value at month ' + TIMES[i] + ' is higher than at month ' + TIMES[i - 1] + '. The ELN recommendations advise more frequent monitoring when levels rise, and an unexplained rise should prompt a review of adherence, dosing and mutation testing. A label is a prompt to review the trend, not an automatic switch.</li>'; break; }
+        if (vals[i] > vals[i - 1] + 0.001) { html += '<li><strong>Rising</strong> value at month ' + TIMES[i] + ' is higher than at month ' + TIMES[i - 1] + '. The ELN recommendations advise more frequent monitoring when levels rise, and an unexplained rise (no dose change or non-adherence) should trigger cytogenetic analysis, kinase-domain mutation testing and consideration of a TKI switch. A single estimate alone should not drive a switch.</li>'; break; }
       }
       $('#mo-read').innerHTML = html;
       var last = Math.pow(10, vals[4]);
       $('#mo-lvl').textContent = 'Month 24: ' + level(last);
-      $('#mo-note').textContent = 'MR2, MR3 and MR4 are 2, 3 and 4 logs below the standardized baseline of 100% IS. This chart is an idealized teaching example.';
+      $('#mo-note').textContent = 'MR2 (shorthand for the ≤1% row, equivalent to complete cytogenetic remission), MR3 and MR4 are 2, 3 and 4 logs below the standardized baseline of 100% IS. This chart is an idealized teaching example.';
     }
     function refresh() { draw(); readout(); }
     TIMES.forEach(function (t, i) { $('#mo-s' + i).addEventListener('input', function (e) { vals[i] = +e.target.value; $$p(); refresh(); }); });

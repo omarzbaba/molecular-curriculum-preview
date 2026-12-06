@@ -15,7 +15,7 @@ window.LESSON = {
       'Explain why classification is kept separate from the reason for referral, why the points are guidance and not statistics, and what a report should state.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'ACMG/ClinGen technical standards for the interpretation and reporting of constitutional copy-number variants: Genetics in Medicine 2020 (online 2019), the five-tier points framework. Full text and its Tables 1 and 2 read. The four supplements (category-by-category caveats, validation, worked examples, report examples) were not read; the online ClinGen calculator was not used',

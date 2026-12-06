@@ -16,7 +16,7 @@ window.LESSON = {
       'Name the hereditary kidney cancer syndromes covered in the source read here, and say what this lesson could and could not verify about kidney biomarkers.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the sources read was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the sources read was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'Prostate trial evidence read here: PROfound (2020), TRITON2 non-BRCA analysis (2020) and plasma analysis (2021), PROpel final overall survival (2023), MAGNITUDE second interim analysis (2023), TALAPRO-2 (2023), all at abstract level',

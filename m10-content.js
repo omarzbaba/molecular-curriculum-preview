@@ -17,7 +17,7 @@ window.LESSON = {
       'Read a run quality table and name the likely problem: low on-target reads, duplicates, uneven coverage, index cross-talk or adapter dimers.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'AMP/CAP guidelines for validating NGS oncology panels: 2017. Written before several current platforms and kits; it states principles, not product settings',

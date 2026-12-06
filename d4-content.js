@@ -17,7 +17,7 @@ window.LESSON = {
       'Say what computational predictors can add to a classification and where their evidence is weak.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'MANE: Nature paper 2022; the NCBI MANE page referred to release 1.5 when read, with releases expected about once a year; check the current release',

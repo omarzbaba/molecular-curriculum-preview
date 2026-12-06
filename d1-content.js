@@ -16,7 +16,7 @@ window.LESSON = {
       'Set a filter, and describe the sensitivity and precision trade-off against a truth set.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'SAM/BAM format specification: printing b5341fb, 12 August 2025. CRAM format specification 3.1: 4 June 2025',

@@ -17,7 +17,7 @@ window.LESSON = {
       'Match each variant class to a test that can detect it and name one that is likely to miss it.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'HGVS sequence variant nomenclature: 2016 update (version 15.11) and the current online pages, read 5 December 2026. Naming rules are taught in F3',

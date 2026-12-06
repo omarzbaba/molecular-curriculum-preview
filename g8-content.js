@@ -17,7 +17,7 @@ window.LESSON = {
       'Explain why a low variant allele fraction in blood makes a TP53 or NF1 result need more work before it is called germline.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run. The check level of each reference (full text or abstract only) is given beside it in the Sources step',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied. The check level of each reference (full text or abstract only) is given beside it in the Sources step',
     verifiedOn: '5 December 2026',
     versions: [
       'Lynch syndrome tumor triage and tumor sequencing: a 2021 clinical program report (Canada, 84 people) and 2013 to 2014 research series. The lab rules are this lesson\'s own exercise rules built from them, not a guideline',

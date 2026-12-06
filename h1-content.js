@@ -17,7 +17,7 @@ window.LESSON = {
       'Match a test to a hematologic question and a specimen, and say which parts of that choice the sources read for this lesson do not settle.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'AML MRD: ELN MRD Working Party 2021 update (abstract read only; the full text, with its numeric thresholds and time points, was not read; a PMC full text exists and could be read in a later revision). ELN-DAVID 2025 update (abstract read only; PubMed lists it in Blood 2026, 147:1147, with an online date of 12 March 2026). This lesson uses none of the numeric thresholds in either document',

@@ -18,7 +18,7 @@ window.LESSON = {
       'Explain SDH deficiency in paragangliomas and pheochromocytomas, what SDHB staining tells you, where it can mislead, and why it raises a germline question.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. Every source was read at abstract level only (no full text); the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. Every source was read at abstract level only (no full text); an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'The Bethesda System for Reporting Thyroid Cytopathology, third edition (2023): the abstract was read. The category risk-of-malignancy table and the molecular chapter were not read',

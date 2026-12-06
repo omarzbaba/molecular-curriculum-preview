@@ -16,7 +16,7 @@ window.LESSON = {
       'Read a methylation-classifier result: calibrated score, no match, tumour content and discordance with other findings.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'WHO Classification of Tumours of the CNS, 5th edition (2021): only the abstract of the published summary (Louis 2021) was read. The WHO chapters and the summary full text were not read, because PubMed Central withheld the full text and the publisher page refused the request',

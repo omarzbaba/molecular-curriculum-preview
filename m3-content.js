@@ -17,7 +17,7 @@ window.LESSON = {
       'Read a no-template control pattern, choose a first response, and name the main ways carryover contamination is prevented and destroyed.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the sources was done (full text for two of them, abstract level for the rest); the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the sources was done (full text for two of them, abstract level for the rest); an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'No society guideline is the anchor for primer design or contamination control in this lesson. The sources are method papers and reviews, listed below with their years. Your laboratory’s validated procedure and your accreditor’s requirements decide',

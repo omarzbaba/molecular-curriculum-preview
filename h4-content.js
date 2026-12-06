@@ -17,7 +17,7 @@ window.LESSON = {
       'Say when a variant allele fraction near 50% should prompt germline testing, which tissue to test, and why the flag is a prompt and not a conclusion.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'WHO Classification of Haematolymphoid Tumours, 5th edition, myeloid chapter (Khoury 2022): full text read. This is the main source for the definitions and tables here',

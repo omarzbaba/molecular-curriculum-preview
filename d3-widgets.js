@@ -26,7 +26,7 @@
     strand: {
       title: 'Locus 2', brief: 'Short-read data, one sample, one position called as G>T.',
       ref: makeRef('G'), alt: 'T', vaf: 0.45, altStrand: 'fwd', altMapq: 'high', seed: 23, verdict: 'unclear',
-      explain: 'Suspicious, but not settled by this view. Every read with the change is on the forward strand, while the reference base is on both strands. Extreme strand bias has been linked to a high false-positive rate for SNPs (Guo 2012). It is a reason to look further, not an automatic rejection: the evidence is mixed, and the laboratory\'s validated criteria decide.'
+      explain: 'Suspicious, but not settled by this view. Every read with the change is on the forward strand, while the reference base is on both strands. Strand bias here is shown in a simplified form (alternate allele on one strand only). Extreme strand bias has been linked to a high false-positive rate for SNPs (Guo 2012), although the chip-concordance check in that study did not show lower consistency. It is a reason to look further, not an automatic rejection: the evidence is mixed, and the laboratory\'s validated criteria decide.'
     },
     ffpe: {
       title: 'Locus 3', brief: 'Formalin-fixed paraffin-embedded sample, no uracil-DNA glycosylase treatment. One position called as C>T at a low fraction.',
@@ -34,9 +34,9 @@
       explain: 'Cannot tell from this view. A low-level C>T on both strands with good mapping quality fits a real low-level variant, and it also fits cytosine deamination in FFPE DNA. Such artifacts are hard to tell from true mutations (Do 2015). The next step is confirmation by an orthogonal method, and the fixation history and any uracil-DNA glycosylase treatment matter (Do 2012).'
     },
     oxid: {
-      title: 'Locus 4', brief: 'Hybrid-capture data. One position called as G>T at a low fraction. The matched normal, prepared in the same batch, shows the same change at a similar low level.',
+      title: 'Locus 4', brief: 'Hybrid-capture data. One position called as G>T at a low fraction. The matched normal, prepared with the same shearing protocol, shows the same change at a similar low level, and in this simplified case the same pattern recurs at many other sites in the run.',
       ref: makeRef('G'), alt: 'T', depth: 120, vaf: 0.07, altStrand: 'both', altMapq: 'high', seed: 41, verdict: 'artifact',
-      explain: 'Likely artifact. The change is low-level and appears in the matched normal from the same batch. Low-fraction C>A/G>T artifacts from oxidized guanine made during DNA shearing appeared in both tumor and normal samples, which pointed to a non-biological cause (Costello 2013). Their signature is a read-orientation pattern (read 1 versus read 2 of a pair) that is judged across many calls, so it will not show in a strand-coloured view or at a single site. A shared germline variant would usually be near 50% or 100%, but mosaicism and contamination are exceptions, so a shared low-level change is a clue, not proof.'
+      explain: 'Likely artifact. The change is low-level and appears in the matched normal prepared the same way. Low-fraction C>A/G>T artifacts from oxidized guanine made during DNA shearing appeared in both tumor and normal samples, which pointed to a non-biological cause (Costello 2013). The case is built so that the pattern recurs across many sites; at one site alone the call would be much less certain. Their signature is a read-orientation pattern (read 1 versus read 2 of a pair) that is judged across many calls, so it will not show in a strand-coloured view or at a single site. A shared germline variant would usually be near 50% or 100%, but mosaicism and contamination are exceptions, so a shared low-level change is a clue, not proof.'
     },
     homo: {
       title: 'Locus 5', brief: 'Semiconductor-type data (synthetic). A one-base deletion is called inside a run of nine identical bases at a low fraction.',

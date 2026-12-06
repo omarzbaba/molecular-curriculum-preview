@@ -26,7 +26,7 @@
   function progress() { return safe(function () { return JSON.parse(localStorage.getItem('mpp.index.v1') || '{}'); }) || {}; }
   function latestOpen() {
     var p = progress(), best = null;
-    Object.keys(p).forEach(function (id) { if (!p[id].done && p[id].seen > 0 && (!best || p[id].ts > best.ts)) best = { id: id, ts: p[id].ts, v: p[id] }; });
+    Object.keys(p).forEach(function (id) { if (id !== 'R0' && !p[id].done && p[id].seen > 0 && (!best || p[id].ts > best.ts)) best = { id: id, ts: p[id].ts, v: p[id] }; });
     return best;
   }
   function ago(ts) { var d = Math.floor((Date.now() - ts) / 86400000); return d <= 0 ? 'Today' : (d === 1 ? 'Yesterday' : d + ' days ago'); }
@@ -105,6 +105,8 @@
       '<header class="page-head"><p class="eyebrow">MGP fellow · Molecular Oncology and Genetics rotation</p>' +
       '<h1 id="t-home" tabindex="-1">Good morning, Alex.</h1>' +
       homeLede() + '</header>' +
+      '<aside class="card review-invite" aria-label="Reviewer walkthrough"><p class="eyebrow">For faculty reviewers</p><h2>A 25-minute guided tour</h2>' +
+      '<p class="meta">Everything that exists in this portal, how it was made and checked, and exactly what needs your review.</p><a class="btn primary" href="review.html">Start the walkthrough</a></aside>' +
       '<div class="home-grid">' +
       resumeCard() +
       '<article class="card stats" aria-label="Your totals"><dl>' +
@@ -434,5 +436,6 @@
     show(location.hash.slice(1));
   }
 
-  global.Proto = { boot: boot, mountSim: mountSim, esc: esc };
+  var MODTITLES = {}; MODULES.forEach(function (m) { MODTITLES[m.id] = m.title; });
+  global.Proto = { boot: boot, mountSim: mountSim, esc: esc, built: BUILT.slice(), titles: MODTITLES };
 })(window);

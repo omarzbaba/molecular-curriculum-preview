@@ -16,7 +16,7 @@ window.LESSON = {
       'Choose reference materials and an orthogonal comparator without biasing the result, and say what changes for sequencing and its bioinformatics pipeline.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'AMP/CAP guideline for validation of NGS-based oncology panels (somatic variants): Jennings 2017, J Mol Diagn 19:341-365. Full text read (PMC). It is written for somatic testing; where this lesson uses its numbers for other tests, it says so',

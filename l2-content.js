@@ -16,7 +16,7 @@ window.LESSON = {
       'Name the quality metrics watched on a sequencing run, say they are judged against limits set in validation, and state the competency assessment schedule the CDC report recommends.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'CLIA control and proficiency rules: the eCFR current text of 42 CFR 493.1256 (control procedures), 493.1236 (evaluation of proficiency testing) and 493.1235 (competency policies), read on 6 December 2026 through a page-reading tool that returned summaries, not the raw regulation text. Check the eCFR for the exact wording and for later amendments',

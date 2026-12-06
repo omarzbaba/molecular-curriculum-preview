@@ -16,7 +16,7 @@ window.LESSON = {
       'Use a fixed rule order to classify synthetic cases, flag modifiers such as IKZF1 deletion and TP53 variants, and say when a work-up is incomplete.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'WHO Classification of Haematolymphoid Tumours, 5th edition (WHO-HAEM5): read through the 2022 overview article in Leukemia (B-ALL and T-ALL sections and Table 1). The WHO Blue Book itself was not read',

@@ -19,7 +19,7 @@ window.LESSON = {
       'Choose a measurable residual disease (MRD) marker, and explain why some mutations that persist in remission are not good markers.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'WHO Classification of Haematolymphoid Tumours, 5th edition (2022): myeloid neoplasms, read through the open-access summary paper (full text read)',

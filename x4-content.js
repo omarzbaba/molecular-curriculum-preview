@@ -16,7 +16,7 @@ window.LESSON = {
       'Tell inhibition from contamination using the internal control and the no-template control, and say what each should trigger.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'Reference standards: the 2nd WHO international standard for HCV RNA (2005 report), the 3rd WHO international standard for HBV (2017 report) and the first WHO international standard for CMV (read only through the 2017 and 2018 papers that use it; the original establishment report was not found or read)',

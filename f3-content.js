@@ -16,7 +16,7 @@ window.LESSON = {
       'Read the structure of an ISCN karyotype and array string and spot common formatting errors.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'HGVS Nomenclature version 21.1, as described in the 2024 paper. The website release list showed 21.1.5 as the latest release when checked on 5 December 2026 (the list gives the release date; 21.1.5 is dated 2026-10-02). The 2016 paper describes the older version 15.11, which is superseded',

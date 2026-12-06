@@ -204,3 +204,6 @@ button.tile:hover{transform:translateY(-1px)}
 .tile.is-soon:not(.d-none){opacity:.62}
 .tile.is-soon:not(.d-none):hover,.tile.is-soon.is-sel{opacity:1}
 .cm-detail .cm-soon{margin:0 0 12px}
+.review-invite{margin:0 0 var(--gap,20px);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.review-invite h2{margin-bottom:0}
+.review-invite .btn{margin-top:8px}

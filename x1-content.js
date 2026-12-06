@@ -16,7 +16,7 @@ window.LESSON = {
       'Name the limits of a genotype report: untested alleles, the default *1, structural variation, changing function assignments and tables.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'CYP2C19 and clopidogrel: CPIC 2022 update (full text read). Dose and drug recommendations for other CYP2C19 drugs (for example antidepressants) were not read',

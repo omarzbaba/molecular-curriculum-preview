@@ -16,7 +16,7 @@ window.LESSON = {
       'Decide whether a sample should proceed, be given more input, be cleaned up, or be rejected for a particular assay.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. The checking pass was done by the same author, not by an independent reviewer',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check was done, and an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'AMP/CAP joint recommendation for validating NGS oncology panels: 2017. It does not set universal DNA quality cutoffs; this lesson cites it only for the idea that each laboratory validates its own acceptance criteria',

@@ -16,7 +16,7 @@ window.LESSON = {
       'Read serial plasma results for resistance monitoring, and say what the evidence read here does and does not support.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. The independent fact-check was not yet run. Only PubMed abstracts were read, never full texts or guideline documents, so every number below is as stated in the abstract',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. An independent AI fact-check was run in December 2026 and its findings were applied. Only PubMed abstracts were read, never full texts or guideline documents, so every number below is as stated in the abstract',
     verifiedOn: '6 December 2026',
     versions: [
       'ESMO Precision Medicine Working Group recommendations on ctDNA assays, published August 2022; abstract only read. Newer ESMO, ASCO/CAP, IASLC or NCCN documents may have changed these positions; check them before relying on any recommendation here',

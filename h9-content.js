@@ -16,7 +16,7 @@ window.LESSON = {
       'Say what a donor percentage can and cannot show: engraftment, graft failure and relapse risk differ by disease, lineage and trend.'
     ],
     lastReviewed: '6 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '6 December 2026',
     versions: [
       'No single current guideline text for chimerism testing was read in full. The UK NEQAS consensus recommendations (Clark 2015) were identified in PubMed but only the abstract was read, so this lesson takes no numeric rule from that document',

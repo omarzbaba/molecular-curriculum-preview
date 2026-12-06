@@ -16,7 +16,7 @@ window.LESSON = {
       'Say what a variant of uncertain significance is, how a gene-disease validity rating limits what you can apply, and what published data show about reclassification.'
     ],
     lastReviewed: '5 December 2026 (draft)',
-    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; the independent fact-check was not yet run',
+    reviewedBy: 'not yet reviewed by faculty; draft written with AI assistance. A self-check against the source texts was done; an independent AI fact-check was run in December 2026 and its findings were applied',
     verifiedOn: '5 December 2026',
     versions: [
       'ACMG/AMP standards for sequence variant interpretation: 2015 (the criteria and the combining table). A later joint version was not found as a published standard in the sources read for this lesson',
