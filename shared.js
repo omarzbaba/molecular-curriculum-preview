@@ -20,7 +20,7 @@
   ];
   var SVC = { S: 'solid', H: 'heme', G: 'const' };
   function svcOf(id) { return SVC[id.charAt(0)] || 'core'; }
-  var BUILT = ['F2','F3','M1','M2','M3','M4','M10','D1','D3','D4','D5','D6','G8','S3','H2','H1','H3','G4','L1','S10','H9','S4','S5','H5','H6','G5','X1','L2'];
+  var BUILT = ['F2','F3','M1','M2','M3','M4','M10','D1','D3','D4','D5','D6','G8','S3','H2','H1','H3','G4','L1','S10','H9','S4','S5','H5','H6','G5','X1','L2','S6','S8','H4','G1','G3','X4','L3'];
   var isBuilt = function (id) { return BUILT.indexOf(id) > -1; };
   /* progress written by the lesson engine (m4.js) under one shared key */
   function progress() { return safe(function () { return JSON.parse(localStorage.getItem('mpp.index.v1') || '{}'); }) || {}; }
