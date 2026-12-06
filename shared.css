@@ -198,3 +198,9 @@ button.tile:hover{transform:translateY(-1px)}
 .cm-controls .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
 .cm-controls .seg::-webkit-scrollbar{display:none}
 .cm-controls .seg button{white-space:nowrap}
+
+/* curriculum map: built lessons carry a dot, unbuilt ones are quieter */
+.tile.is-built::after{content:'';position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tile.is-soon:not(.d-none){opacity:.62}
+.tile.is-soon:not(.d-none):hover,.tile.is-soon.is-sel{opacity:1}
+.cm-detail .cm-soon{margin:0 0 12px}

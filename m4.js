@@ -10,9 +10,21 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
   /* ---------- saved progress ---------- */
-  var S = { pos: 0, seen: [], answers: {}, first: {}, labs: {}, tour: false, tutor: 'on' };
+  var S = { pos: 0, seen: [], answers: {}, first: {}, tries: {}, rev: {}, labs: {}, tour: false, tutor: 'on', done: false };
   try { var raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { /* no storage: nothing is remembered */ }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+  /* The tour is shown once per browser, not once per lesson. */
+  var TOUR_KEY = 'mpp.tour.v1';
+  try { if (localStorage.getItem(TOUR_KEY)) S.tour = true; } catch (e) { /* ignore */ }
+  /* A small shared index lets the home and map screens show real progress for every lesson. */
+  var INDEX_KEY = 'mpp.index.v1';
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+      var idx = JSON.parse(localStorage.getItem(INDEX_KEY) || '{}'), id = C.meta.id || 'M4';
+      idx[id] = { pos: S.pos, steps: C.steps.length, seen: S.seen.length, done: !!S.done, answered: Object.keys(S.answers).length, quiz: C.quiz.length, right: C.quiz.filter(function (q) { return S.first[q.id] === q.correct; }).length, ts: Date.now() };
+      localStorage.setItem(INDEX_KEY, JSON.stringify(idx));
+    } catch (e) { /* ignore */ }
+  }
 
   /* ---------- citation numbering: by first appearance ---------- */
   var order = [];
@@ -23,7 +35,7 @@
   function cite(html) {
     return String(html || '').replace(/\[\[(\w+)\]\]/g, function (_, id) {
       if (!C.refs[id]) return '<span class="cite" title="missing reference">?</span>';
-      return '<span class="cite"><button type="button" data-ref="' + id + '" aria-expanded="false" aria-label="Reference ' + num(id) + '">' + num(id) + '</button></span>';
+      return '<span class="cite"><button type="button" data-ref="' + id + '" aria-expanded="false" aria-label="Reference ' + num(id) + ': ' + esc(String(C.refs[id].title).split(/\s+/).slice(0, 7).join(' ')) + '">' + num(id) + '</button></span>';
     });
   }
   var name = function (t) { return String(t).replace(/\{name\}/g, C.meta.learner); };
@@ -38,11 +50,11 @@
     root.innerHTML =
       '<div class="lesson-wrap">' +
       '<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html#home">Home</a><a href="index.html#curriculum">Curriculum</a><span>' + esc(C.meta.group) + '</span><span aria-current="page">' + esc(C.meta.id || 'M4') + '</span></nav>' +
-      '<header class="lesson-top"><p class="eyebrow">' + esc(C.meta.kicker) + '</p><h1>' + esc(C.meta.title) + '</h1><p class="lede">' + esc(C.meta.lede) + '</p></header>' +
+      '<header class="lesson-top"><p class="eyebrow">' + esc(C.meta.kicker) + '</p><h1>' + esc(C.meta.title) + '</h1><p class="lede">' + esc(C.meta.lede) + '</p><p class="lesson-meta">About ' + esc(C.meta.minutes) + ' minutes · ' + steps.length + ' short steps · your place is saved in this browser</p></header>' +
       '<div class="rail"><nav class="chips" aria-label="Steps in this lesson">' +
-      steps.map(function (s, i) { return '<button type="button" class="chip-step" data-i="' + i + '"><i>' + (i + 1) + '</i>' + esc(s.label) + '</button>'; }).join('') +
+      steps.map(function (s, i) { return '<button type="button" class="chip-step" data-i="' + i + '"><i aria-hidden="true">' + (i + 1) + '</i><span>' + esc(s.label) + '</span></button>'; }).join('') +
       '</nav><div class="track" aria-hidden="true"><i></i></div></div>' +
-      '<section id="step" aria-live="polite"></section>' +
+      '<section id="step"></section>' +
       '<div class="pg-foot"><button type="button" class="btn ghost" id="back"></button><span class="count" id="count"></span><button type="button" class="btn primary" id="next"></button></div>' +
       '</div>';
     view = $('#step'); railBar = $('.track i'); railChips = $$('.chip-step');
@@ -153,15 +165,25 @@
     });
     html += '<div class="card" id="q-sum"></div>';
     host.innerHTML = html;
+    /* A wrong pick marks only that option and keeps the answer hidden, so a second try is real practice.
+       The answer and explanation appear on a correct pick, after two misses, or when the learner asks. */
+    var MAX_MISSES = 2;
     function paintQ(card, q) {
-      var a = S.answers[q.id]; if (a === undefined) return;
-      $$('.opts button', card).forEach(function (b, bi) { b.setAttribute('aria-checked', String(bi === a)); b.classList.toggle('right', bi === q.correct && (bi === a || true) && a !== undefined); b.classList.toggle('wrong', bi === a && a !== q.correct); b.disabled = true; });
-      var why = $('.why', card); why.hidden = false;
-      why.innerHTML = '<strong>' + (a === q.correct ? '✓ Correct. ' : '▲ Not quite. ') + '</strong>' + rich(q.why) + (a !== q.correct ? ' <button type="button" class="btn ghost" data-retry="' + q.id + '">Try again</button>' : '');
+      var a = S.answers[q.id], misses = S.tries[q.id] || [], settled = a !== undefined, why = $('.why', card);
+      if (!settled && !misses.length) return;
+      $$('.opts button', card).forEach(function (b, bi) {
+        var missed = misses.indexOf(bi) >= 0, isRight = settled && bi === q.correct;
+        b.setAttribute('aria-checked', String(bi === a || missed)); b.classList.toggle('right', isRight); b.classList.toggle('wrong', missed);
+        b.disabled = settled || missed; b.setAttribute('data-mark', isRight ? '✓' : (missed ? '▲' : ''));
+      });
+      why.hidden = false; why.setAttribute('role', 'status'); why.tabIndex = -1;
+      if (!settled) { why.innerHTML = '<strong>▲ Not quite.</strong> Look again and try another option. <button type="button" class="btn ghost" data-reveal="' + q.id + '">Show the answer</button>'; return; }
+      var lead = S.rev[q.id] ? 'The answer is shown below. ' : (a === q.correct ? '✓ Correct. ' : '');
+      why.innerHTML = '<strong>' + lead + '</strong>' + rich(q.why);
     }
     function summary() {
-      var n = C.quiz.length, right = C.quiz.filter(function (q) { return S.first[q.id] === q.correct; }).length, done = C.quiz.filter(function (q) { return S.first[q.id] !== undefined; }).length;
-      var objDone = C.meta.objectives.map(function (o, oi) { var qs = C.quiz.filter(function (q) { return q.obj === oi; }); return qs.length && qs.every(function (q) { return S.answers[q.id] === q.correct; }); });
+      var n = C.quiz.length, right = C.quiz.filter(function (q) { return S.first[q.id] === q.correct; }).length, done = C.quiz.filter(function (q) { return S.answers[q.id] !== undefined; }).length;
+      var objDone = C.meta.objectives.map(function (o, oi) { var qs = C.quiz.filter(function (q) { return q.obj === oi; }); return qs.length && qs.every(function (q) { return S.answers[q.id] === q.correct && !S.rev[q.id]; }); });
       $('#q-sum', host).innerHTML = '<h3>Where you are</h3><p class="score"><strong>' + right + ' of ' + n + ' right the first time</strong> <span class="meta">' + (done < n ? (n - done) + ' to go' : 'All answered') + '</span></p>' +
         '<ol class="objectives objs">' + C.meta.objectives.map(function (o, oi) { return '<li class="' + (objDone[oi] ? 'is-done' : '') + '">' + esc(o) + '</li>'; }).join('') + '</ol>';
     }
@@ -170,10 +192,19 @@
     host.addEventListener('click', function (e) {
       var card = e.target.closest('.qcard'); if (!card) return;
       var q = C.quiz.filter(function (x) { return x.id === card.dataset.q; })[0];
-      var b = e.target.closest('[data-o]'), r = e.target.closest('[data-retry]');
-      if (r) { delete S.answers[q.id]; save(); $$('.opts button', card).forEach(function (x) { x.disabled = false; x.setAttribute('aria-checked', 'false'); x.classList.remove('right', 'wrong'); }); $('.why', card).hidden = true; summary(); return; }
+      var b = e.target.closest('[data-o]'), rv = e.target.closest('[data-reveal]');
+      if (rv) { S.answers[q.id] = q.correct; S.rev[q.id] = true; save(); paintQ(card, q); summary(); refreshRail(); $('.why', card).focus({ preventScroll: true }); return; }
       if (!b || b.disabled) return;
-      var a = +b.getAttribute('data-o'); S.answers[q.id] = a; if (S.first[q.id] === undefined) S.first[q.id] = a; save(); paintQ(card, q); summary(); refreshRail();
+      var a = +b.getAttribute('data-o'); if (S.first[q.id] === undefined) S.first[q.id] = a;
+      if (a === q.correct) S.answers[q.id] = a;
+      else { S.tries[q.id] = (S.tries[q.id] || []).concat(a); if (S.tries[q.id].length >= MAX_MISSES) { S.answers[q.id] = q.correct; S.rev[q.id] = true; } }
+      save(); paintQ(card, q); summary(); refreshRail(); $('.why', card).focus({ preventScroll: true });
+    });
+    /* arrow keys move between the options of a question instead of leaving the step */
+    host.addEventListener('keydown', function (e) {
+      var g = e.target.closest('[role=radiogroup]'); if (!g || ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft'].indexOf(e.key) < 0) return;
+      var items = $$('button[role=radio]:not(:disabled)', g), at = items.indexOf(e.target); if (at < 0) return;
+      e.preventDefault(); e.stopPropagation(); items[(at + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : items.length - 1)) % items.length].focus();
     });
   }
 
@@ -195,6 +226,7 @@
     railChips.forEach(function (b, i) {
       b.classList.toggle('is-seen', i !== cur && S.seen.indexOf(i) >= 0);
       if (i === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.setAttribute('aria-label', 'Step ' + (i + 1) + ' of ' + steps.length + ': ' + steps[i].label + (i === cur ? ', current' : (S.seen.indexOf(i) >= 0 ? ', visited' : '')));
     });
     railBar.style.width = ((cur + 1) / steps.length * 100) + '%';
   }
@@ -215,16 +247,17 @@
     wireTutor(st);
     refreshRail();
     foot.back.textContent = '← Back'; foot.back.disabled = i === 0;
-    foot.next.textContent = i < steps.length - 1 ? 'Next: ' + steps[i + 1].label + ' →' : 'Back to the curriculum';
+    foot.next.textContent = i < steps.length - 1 ? 'Next: ' + steps[i + 1].label + ' →' : 'Finish and return to the curriculum';
     foot.count.textContent = (i + 1) + ' of ' + steps.length + ' · ' + st.label;
-    if (i === steps.length - 1) { foot.next.onclick = function () { location.href = 'index.html#curriculum'; }; } else { foot.next.onclick = function () { go(cur + 1, true); }; }
+    if (i === steps.length - 1) { foot.next.onclick = function () { S.done = true; save(); location.href = 'index.html#curriculum'; }; } else { foot.next.onclick = function () { go(cur + 1, true); }; }
     try { history.replaceState(null, '', '#' + st.key); } catch (e) { /* file origins may refuse */ }
+    document.title = st.label + ' · ' + C.meta.title + ' · Molecular Pathology Curriculum';
     if (user) { var top = $('.lesson-top').getBoundingClientRect().bottom + window.scrollY - 70; window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' }); $('#step-h').focus({ preventScroll: true }); }
   }
 
   /* ---------- citation popover ---------- */
   var pop = $('#cite-pop'), popFor = null;
-  function closePop() { pop.hidden = true; if (popFor) popFor.setAttribute('aria-expanded', 'false'); popFor = null; }
+  function closePop(restore) { pop.hidden = true; if (popFor) { popFor.setAttribute('aria-expanded', 'false'); if (restore === true) popFor.focus(); } popFor = null; }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.cite button');
     if (!b) { if (!e.target.closest('#cite-pop')) closePop(); return; }
@@ -235,7 +268,9 @@
     pop.hidden = false;
     var rc = b.getBoundingClientRect(), w = pop.offsetWidth;
     pop.style.left = Math.max(12, Math.min(window.scrollX + rc.left, window.scrollX + document.documentElement.clientWidth - w - 12)) + 'px';
-    pop.style.top = (window.scrollY + rc.bottom + 8) + 'px';
+    var below = rc.bottom + 8 + pop.offsetHeight < window.innerHeight;
+    pop.style.top = (window.scrollY + (below ? rc.bottom + 8 : Math.max(8, rc.top - pop.offsetHeight - 8))) + 'px';
+    pop.tabIndex = -1; pop.focus({ preventScroll: true });
   });
   pop.addEventListener('click', function (e) {
     var j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault();
@@ -243,16 +278,17 @@
     setTimeout(function () { var li = $('#src-' + id); if (li) { li.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); li.classList.add('is-flash'); } }, 350);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closePop();
+    if (e.key === 'Escape') closePop(true);
     var tag = (e.target.tagName || '').toLowerCase();
     if (e.metaKey || e.ctrlKey || e.altKey || tag === 'input' || tag === 'textarea' || tag === 'select' || $('#tour').open) return;
+    if (e.target.closest && e.target.closest('[role=radiogroup],[role=radio],[role=slider],.seg,[contenteditable]')) return;
     if (e.key === 'ArrowRight') go(cur + 1, true); else if (e.key === 'ArrowLeft') go(cur - 1, true);
   });
 
   /* ---------- first-run tour ---------- */
   var tour = $('#tour'), ti = 0;
   var TOUR = [
-    ['▤', 'One step at a time', 'This lesson takes about ' + C.meta.minutes + ' minutes in ' + steps.length + ' short steps. The row of steps at the top shows where you are. Use Next and Back, or the arrow keys.'],
+    ['▤', 'One step at a time', 'This lesson takes about ' + C.meta.minutes + ' minutes in ' + steps.length + ' short steps. The row of steps at the top shows where you are. Use Next and Back' + (matchMedia('(pointer:coarse)').matches ? '.' : ', or the arrow keys.')],
     ['✦', 'Your tutor is beside you', 'Each step opens with a short note from a tutor: what the step is for, what to do with the controls, and a question to think about before you reveal the answer. Hide it or have it read aloud whenever you like.'],
     ['◎', 'Try things. You cannot break anything', 'The sliders and the cycle player are a safe simulator. Change one thing at a time and watch what moves. The check questions come after you have played with it.'],
     ['①', 'Every claim has a source', 'The small numbered tags open the reference behind a statement. The last step lists every source with its year, a link and whether it is current.'],
@@ -267,7 +303,7 @@
     $('#tour-skip').addEventListener('click', function () { tour.close(); });
   }
   function openTour() { ti = 0; paintTour(); if (!tour.open) tour.showModal(); $('#tour-next').focus(); }
-  tour.addEventListener('close', function () { S.tour = true; save(); });
+  tour.addEventListener('close', function () { S.tour = true; try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) { /* ignore */ } save(); });
   $('#tour-btn').addEventListener('click', openTour);
 
   /* ---------- theme (shares the choice made on the curriculum pages) ---------- */
@@ -277,6 +313,8 @@
   $$('[data-theme-toggle]').forEach(function (b) { b.addEventListener('click', function () { setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }); });
 
   /* ---------- start ---------- */
+  function syncTopHeight() { var t = $('.top'); if (t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px'); }
+  syncTopHeight(); window.addEventListener('resize', syncTopHeight);
   shell();
   var fromHash = steps.map(function (s) { return s.key; }).indexOf(location.hash.slice(1));
   go(fromHash >= 0 ? fromHash : Math.min(S.pos || 0, steps.length - 1), false);

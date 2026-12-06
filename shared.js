@@ -20,6 +20,16 @@
   ];
   var SVC = { S: 'solid', H: 'heme', G: 'const' };
   function svcOf(id) { return SVC[id.charAt(0)] || 'core'; }
+  var BUILT = ['F2','F3','M1','M2','M3','M4','M10','D1','D3','D4','D5','D6','G8','S3','H2'];
+  var isBuilt = function (id) { return BUILT.indexOf(id) > -1; };
+  /* progress written by the lesson engine (m4.js) under one shared key */
+  function progress() { return safe(function () { return JSON.parse(localStorage.getItem('mpp.index.v1') || '{}'); }) || {}; }
+  function latestOpen() {
+    var p = progress(), best = null;
+    Object.keys(p).forEach(function (id) { if (!p[id].done && p[id].seen > 0 && (!best || p[id].ts > best.ts)) best = { id: id, ts: p[id].ts, v: p[id] }; });
+    return best;
+  }
+  function ago(ts) { var d = Math.floor((Date.now() - ts) / 86400000); return d <= 0 ? 'Today' : (d === 1 ? 'Yesterday' : d + ' days ago'); }
   function titleOf(id) { for (var i = 0; i < MODULES.length; i++) { if (MODULES[i].id === id) return MODULES[i].title; } return id; }
 
   var COMPETENCIES = [
@@ -60,8 +70,26 @@
   function safe(fn) { try { return fn(); } catch (e) { return null; } }
 
   /* ---------- screens ---------- */
+  function homeLede() {
+    var lo = latestOpen();
+    return '<p class="lede">' + (lo ? 'Pick up <strong>' + esc(titleOf(lo.id)) + '</strong> at step ' + (lo.v.pos + 1) + ' of ' + lo.v.steps + ', or choose another lesson from the curriculum.' : 'Start with a lesson below. ' + BUILT.length + ' of the 76 modules are built so far.') + '</p>';
+  }
+  function resumeCard() {
+    var lo = latestOpen(), id = lo ? lo.id : 'M3', v = lo ? lo.v : null, pct = v ? Math.round((v.pos + 1) / v.steps * 100) : 0;
+    var grp = (GROUPS.filter(function (g) { return g.k === id.charAt(0); })[0] || {}).name || '';
+    return '<article class="card resume" data-svc="core"><p class="eyebrow">' + (lo ? 'Continue' : 'Start here') + '</p><h2>' + esc(titleOf(id)) + '</h2>' +
+      '<p class="meta">' + grp + ' · ' + id + (v ? ' · step ' + (v.pos + 1) + ' of ' + v.steps : ' · about 45 minutes') + '</p>' + (v ? bar(pct, 'core', titleOf(id) + ' progress') : '') +
+      '<p class="meta small">' + (v ? pct + '% through' : 'Draft lesson. Your place is saved in this browser as you go.') + '</p><a class="btn primary" href="' + id.toLowerCase() + '.html">' + (lo ? 'Resume lesson' : 'Open the lesson') + '</a></article>';
+  }
+  function statsHtml() {
+    var p = progress(), ids = Object.keys(p), done = ids.filter(function (k) { return p[k].done; }).length, last = ids.reduce(function (m, k) { return Math.max(m, p[k].ts || 0); }, 0);
+    return '<div><dt>Lessons finished</dt><dd>' + done + '<small> of ' + BUILT.length + ' built</small></dd></div>' +
+      '<div><dt>Modules in the curriculum</dt><dd>76<small> in nine groups</small></dd></div>' +
+      '<div><dt>Last active</dt><dd class="word">' + (last ? ago(last) : 'Not yet') + '</dd></div>';
+  }
   function home() {
-    var steps = ROTATION_STEPS.map(function (s) {
+    var prog = progress(), steps = ROTATION_STEPS.map(function (s) {
+      var pv = prog[s[0]]; s = [s[0], pv ? (pv.done ? 'done' : (pv.seen ? 'doing' : 'next')) : 'next'];
       return '<li class="step is-' + s[1] + '" data-svc="' + svcOf(s[0]) + '"><span class="dot" aria-hidden="true"></span>' +
         '<span class="step-id">' + s[0] + '</span><span class="step-title">' + esc(titleOf(s[0])) + '</span>' +
         '<span class="step-status">' + STATUS_TEXT[s[1]] + '</span></li>';
@@ -76,15 +104,11 @@
     return '<section class="screen" data-screen="home" aria-labelledby="t-home" hidden>' +
       '<header class="page-head"><p class="eyebrow">MGP fellow · Molecular Oncology and Genetics rotation</p>' +
       '<h1 id="t-home" tabindex="-1">Good morning, Alex.</h1>' +
-      '<p class="lede">You have 18 minutes left in <strong>Real-time PCR</strong>, then five more modules lined up for this rotation.</p></header>' +
+      homeLede() + '</header>' +
       '<div class="home-grid">' +
-      '<article class="card resume" data-svc="core"><p class="eyebrow">Continue</p><h2>Real-time PCR</h2>' +
-      '<p class="meta">Methods · M4 · about 18 minutes left</p>' + bar(62, 'core', 'Real-time PCR progress') +
-      '<p class="meta small">62% complete</p><a class="btn primary" href="m4.html">Resume lesson</a></article>' +
+      resumeCard() +
       '<article class="card stats" aria-label="Your totals"><dl>' +
-      '<div><dt>Hours logged</dt><dd>41<small> of 190 h</small></dd></div>' +
-      '<div><dt>Modules finished</dt><dd>18<small> of 76</small></dd></div>' +
-      '<div><dt>Last active</dt><dd class="word">Yesterday</dd></div></dl></article>' +
+      statsHtml() + '</dl></article>' +
       '<article class="card rotation"><h2>This rotation</h2><ol class="steps">' + steps + '</ol></article>' +
       '<details class="card more"><summary><span>Your wider progress</span><span class="meta small">Six competencies and nine curriculum groups</span></summary>' +
       '<div class="more-body"><section class="competencies"><h3>Six competencies</h3><p class="meta small">Share of objectives with a finished module behind them.</p><ul class="rows">' + comps + '</ul></section>' +
@@ -310,24 +334,25 @@
         var tiles = C.mods.filter(function (m) { return m[0].charAt(0) === g.k; }).map(function (m) {
           var d = cmDepth(m, idx), isIn = d !== '-';
           if (isIn) { count++; mins += C.minutes[d]; }
-          return '<button type="button" class="tile ' + (isIn ? 'd-' + d : 'd-none') + (m[0] === cm.sel ? ' is-sel' : '') + '" data-mod="' + m[0] + '" aria-pressed="' + (m[0] === cm.sel) + '" aria-label="' + m[0] + ', ' + esc(titleOf(m[0])) + ', ' + (isIn ? DEPTH_NAMES[d] : 'not in this track') + '"><b>' + m[0] + '</b><i>' + (isIn ? d : '–') + '</i></button>';
+          return '<button type="button" class="tile ' + (isIn ? 'd-' + d : 'd-none') + (isBuilt(m[0]) ? ' is-built' : ' is-soon') + (m[0] === cm.sel ? ' is-sel' : '') + '" data-mod="' + m[0] + '" aria-pressed="' + (m[0] === cm.sel) + '" aria-label="' + m[0] + ', ' + esc(titleOf(m[0])) + ', ' + (isIn ? DEPTH_NAMES[d] : 'not in this track') + ', ' + (isBuilt(m[0]) ? 'lesson available' : 'lesson not built yet') + '"><b>' + m[0] + '</b><i>' + (isIn ? d : '–') + '</i></button>';
         }).join('');
         return '<section class="cm-group" data-svc="' + g.svc + '"><h2><span class="dot" aria-hidden="true"></span>' + g.name + '</h2><div class="cm-tiles">' + tiles + '</div></section>';
       }).join('');
-      summary.innerHTML = '<strong>' + count + ' modules</strong> · about <strong>' + (Math.floor(mins / 6) / 10) + ' hours</strong> for the ' + TRACK_NAMES[cm.track] + (cm.essentials ? ' essentials' : ' track at full depth');
+      summary.innerHTML = '<strong>' + count + ' modules</strong> · about <strong>' + (Math.floor(mins / 6) / 10) + ' hours</strong> for the ' + TRACK_NAMES[cm.track] + (cm.essentials ? ' essentials' : ' track at full depth') + ' · <strong>' + BUILT.length + ' lessons</strong> built so far';
       root.querySelectorAll('#cm-tracks button').forEach(function (b) { b.setAttribute('aria-checked', b.getAttribute('data-track') === cm.track); });
       paintDetail();
     }
     function paintDetail() {
       var idx = C.tracks.indexOf(cm.track), m = C.mods.filter(function (x) { return x[0] === cm.sel; })[0]; if (!m) return;
-      var d = cmDepth(m, idx), isIn = d !== '-', built = ['M4','H2','D3','F2','F3','M1','M2','M3','M10','D1','D4'].indexOf(m[0]) > -1;
+      var d = cmDepth(m, idx), isIn = d !== '-', built = isBuilt(m[0]), pr = progress()[m[0]];
       detail.innerHTML = '<p class="eyebrow">' + m[0] + ' · ' + (GROUPS.filter(function (g) { return g.k === m[0].charAt(0); })[0] || {}).name + '</p>' +
         '<h2>' + esc(titleOf(m[0])) + '</h2>' +
+        (built ? '<p><a class="btn primary" href="' + m[0].toLowerCase() + '.html">' + (pr && pr.done ? 'Review the lesson' : (pr && pr.seen ? 'Resume the lesson' : 'Open the lesson')) + '</a></p>' : '<p class="meta small cm-soon">Lesson not built yet. ' + BUILT.length + ' of 76 are built; the rest follow in batches.</p>') +
         '<p class="meta">' + (isIn ? '<span class="chip">' + DEPTH_NAMES[d] + '</span> about ' + C.minutes[d] + ' minutes for the ' + TRACK_NAMES[cm.track] : 'Not part of the ' + TRACK_NAMES[cm.track] + ' track') + '</p>' +
         '<h3>What it covers</h3><p class="small">' + esc(m[1]) + '</p>' +
         '<h3>Hands-on</h3><p class="small">' + esc(m[2]) + '</p>' +
         '<p class="meta small">Board anchor: ' + esc(m[3]) + '</p>' +
-        (built ? '<a class="btn primary" href="' + m[0].toLowerCase() + '.html">Open the lesson</a>' : '<p class="meta small">Lesson not built yet. Eleven lessons are built so far; the rest follow in batches.</p>');
+        '';
     }
     root.addEventListener('click', function (e) {
       var t = e.target.closest('[data-mod]'); if (t) { cm.sel = t.getAttribute('data-mod'); paint(); var b = root.querySelector('[data-mod="' + cm.sel + '"]'); if (b) b.focus({ preventScroll: true }); if (window.innerWidth < 960) detail.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
@@ -363,10 +388,10 @@
     dlg.innerHTML = '<input type="search" id="pq" placeholder="Search modules and screens" aria-label="Search modules and screens" autocomplete="off"><ul id="pl" role="listbox"></ul><p class="hint">Enter to open · Esc to close</p>';
     document.body.appendChild(dlg);
     var pq = dlg.querySelector('#pq'), pl = dlg.querySelector('#pl'), sel = 0, cur = [];
-    var base = [{ t: 'Go to Home', a: 'home' }, { t: 'Go to Real-time PCR lesson', a: 'lesson' }, { t: 'Go to Curriculum map', a: 'curriculum' }, { t: 'Go to Director console', a: 'console' }, { t: 'Switch theme', a: 'theme' }];
+    var base = [{ t: 'Go to Home', a: 'home' }, { t: 'Continue your lesson', a: 'lesson' }, { t: 'Go to Curriculum map', a: 'curriculum' }, { t: 'Go to Director console', a: 'console' }, { t: 'Switch theme', a: 'theme' }];
     function items(q) {
       q = q.toLowerCase();
-      var m = MODULES.map(function (x) { return { t: x.id + ' · ' + x.title, a: x.id }; });
+      var m = MODULES.map(function (x) { return { t: x.id + ' · ' + x.title + (isBuilt(x.id) ? '' : ' (not built yet)'), a: x.id }; });
       return base.concat(m).filter(function (x) { return !q || x.t.toLowerCase().indexOf(q) >= 0; }).slice(0, 8);
     }
     function paint() {
@@ -375,12 +400,12 @@
     }
     function run(x) {
       if (!x) return; dlg.close();
-      if (x.a === 'lesson') location.href = 'm4.html';
+      if (x.a === 'lesson') { var lo = latestOpen(); location.href = (lo ? lo.id : 'M4').toLowerCase() + '.html'; }
       else if (SCREENS.indexOf(x.a) >= 0) location.hash = x.a;
       else if (x.a === 'theme') setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-      else if (x.a === 'M4' || x.a === 'lesson') location.href = 'm4.html';
+      else if (isBuilt(x.a)) location.href = x.a.toLowerCase() + '.html';
       else if (global.CM_SELECT) { global.CM_SELECT(x.a); location.hash = 'curriculum'; }
-      else toast('Only Real-time PCR is built in this prototype.');
+      else toast('That lesson is not built yet.');
     }
     pq.addEventListener('input', function () { sel = 0; paint(); });
     dlg.addEventListener('keydown', function (e) {
